@@ -1,6 +1,6 @@
 # Syntoric Official Documentation
 
-Public documentation repository for **Syntoric** (`https://syntoric.com` · `https://console.syntoric.com`), formatted as clean Markdown guides and synced automatically to **ReadMe** (`https://readme.com`) via `readmeio/rdme` without granting any third-party OAuth access to private repositories.
+Public documentation repository for **Syntoric** (`https://syntoric.com` · `https://console.syntoric.com`), formatted as clean Markdown guides under `docs/` and ready to sync automatically to **ReadMe** (`https://readme.com`) and **GitBook** (`https://gitbook.com`) without granting any third-party OAuth access to private repositories.
 
 ## Documentation Files (`docs/`)
 
@@ -15,7 +15,16 @@ Public documentation repository for **Syntoric** (`https://syntoric.com` · `htt
 
 Brand assets (`logo.svg`, `logo-white.svg`, `favicon.svg`, `opengraph-image.png`) live in `images/`.
 
-## Connecting This Public Repo to ReadMe (Zero Private-Repo Permissions)
+## Connecting to GitBook (Free Plan — No Credit Card Required)
+
+Root files [`.gitbook.yaml`](.gitbook.yaml) and [`SUMMARY.md`](SUMMARY.md) map the `docs/` pages for GitBook without interfering with ReadMe uploads:
+
+1. Create a free account/space at [GitBook](https://app.gitbook.com) (no credit card required for the Free tier).
+2. Enable **Git Sync** → **GitHub** and click **Install GitHub App**.
+3. On GitHub's repository permission prompt, choose **Only select repositories** and select **only `syntoric/syntoric-docs`** (keep private org/company repos unchecked).
+4. Set branch to `main` and import content from GitHub — GitBook reads `.gitbook.yaml` and `SUMMARY.md` automatically.
+
+## Connecting to ReadMe (Zero Private-Repo Permissions)
 
 Instead of connecting third-party OAuth across your GitHub organizations, this repository uses ReadMe's official `rdme` GitHub Action scoped **only** to this repository:
 
