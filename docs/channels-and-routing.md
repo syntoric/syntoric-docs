@@ -1,9 +1,13 @@
 ---
-title: "Notifications & Alert Routing"
-excerpt: "Configure Syntoric organization notification channels for Microsoft Teams, Slack, Email, Webhooks (CloudEvents), PagerDuty, and Opsgenie with routing filters and weekly digests."
+title: Notifications & Alert Routing
 category:
-  uri: "notifications"
+  uri: notifications
 position: 1
+content:
+  excerpt: >-
+    Configure Syntoric organization notification channels for Microsoft Teams,
+    Slack, Email, Webhooks (CloudEvents), PagerDuty, and Opsgenie with routing
+    filters and weekly digests.
 ---
 
 Syntoric sends security, scan, compliance, budget, and operational alerts at the **organization** level. You can route every event or narrow notifications by service, project, cloud account, and minimum severity.

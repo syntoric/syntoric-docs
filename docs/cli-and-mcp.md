@@ -1,9 +1,13 @@
 ---
-title: "Syntoric CLI, IAM Service Accounts & MCP Integration"
-excerpt: "Install the Syntoric CLI on Linux, macOS, and Windows, configure least-privilege IAM roles and service accounts, run scans and CI gates, and connect AI assistants over MCP."
+title: 'Syntoric CLI, IAM Service Accounts & MCP Integration'
 category:
-  uri: "cli-and-mcp"
+  uri: cli-and-mcp
 position: 1
+content:
+  excerpt: >-
+    Install the Syntoric CLI on Linux, macOS, and Windows, configure
+    least-privilege IAM roles and service accounts, run scans and CI gates, and
+    connect AI assistants over MCP.
 ---
 
 Use the **Syntoric CLI** (`syntoric`) to scan repositories locally and in CI, inspect cloud findings, enforce release gates, and connect AI coding assistants (such as Antigravity, Claude Code, Claude Desktop, and Cursor) via **Model Context Protocol (MCP)**.

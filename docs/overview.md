@@ -1,9 +1,13 @@
 ---
-title: "Syntoric Documentation — Platform Overview"
-excerpt: "Official documentation for Syntoric: Cloud Posture (CSPM), Code Security (SAST, Secrets, SCA, IaC), AppSec, Host Security, Compliance, FinOps, Drift Detection, Self-Hosted Cloud, AI Gateway, MCP, and Security Notifications."
+title: Syntoric Documentation — Platform Overview
 category:
-  uri: "getting-started"
+  uri: getting-started
 position: 1
+content:
+  excerpt: >-
+    Official documentation for Syntoric: Cloud Posture (CSPM), Code Security
+    (SAST, Secrets, SCA, IaC), AppSec, Host Security, Compliance, FinOps, Drift
+    Detection, Self-Hosted Cloud, AI Gateway, MCP, and Security Notifications.
 ---
 
 Welcome to the **Syntoric Documentation** portal. Syntoric is an all-in-one **Cloud Security, Governance, FinOps, Self-Hosted Infrastructure, and AI Operations** platform designed for engineering, DevSecOps, and cloud teams.

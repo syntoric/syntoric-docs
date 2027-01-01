@@ -1,9 +1,13 @@
 ---
-title: "Quickstart — Set Up Syntoric in 5 Minutes"
-excerpt: "Get started with Syntoric: select your organization and project, configure Slack or Teams notifications, connect cloud accounts and repositories, and run your first scan."
+title: Quickstart — Set Up Syntoric in 5 Minutes
 category:
-  uri: "getting-started"
+  uri: getting-started
 position: 2
+content:
+  excerpt: >-
+    Get started with Syntoric: select your organization and project, configure
+    Slack or Teams notifications, connect cloud accounts and repositories, and
+    run your first scan.
 ---
 
 Follow these five steps to go from sign-in to automated security posture, code scanning, and real-time notifications in **Syntoric**.

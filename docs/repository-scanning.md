@@ -1,9 +1,13 @@
 ---
-title: "Code Security — Repository Scanning & CI/CD Setup"
-excerpt: "Connect GitHub, GitLab, Bitbucket, or Azure DevOps repositories to Syntoric, scan for secrets, SAST, dependencies, and IaC, enable PR checks and push webhooks, and automate CI/CD gates."
+title: Code Security — Repository Scanning & CI/CD Setup
 category:
-  uri: "code-security"
+  uri: code-security
 position: 1
+content:
+  excerpt: >-
+    Connect GitHub, GitLab, Bitbucket, or Azure DevOps repositories to Syntoric,
+    scan for secrets, SAST, dependencies, and IaC, enable PR checks and push
+    webhooks, and automate CI/CD gates.
 ---
 
 Syntoric **Code Security** scans source code repositories for **Secrets**, **Secrets in git history**, **Vulnerable dependencies (OSV)**, **Insecure code (SAST)**, **Infrastructure as code (IaC)** misconfigurations, and **Package licences**. Code is scanned in memory on Syntoric scan runners or on your own enrolled servers — only findings metadata (repository, file, line, or package) is stored.

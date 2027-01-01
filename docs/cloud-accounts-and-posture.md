@@ -1,9 +1,13 @@
 ---
-title: "Cloud Accounts & Security Posture"
-excerpt: "Connect AWS, Azure, Google Cloud, and DigitalOcean accounts to Syntoric, configure Cloud Posture scans, set remediation targets, and monitor compliance frameworks."
+title: Cloud Accounts & Security Posture
 category:
-  uri: "cloud-security"
+  uri: cloud-security
 position: 1
+content:
+  excerpt: >-
+    Connect AWS, Azure, Google Cloud, and DigitalOcean accounts to Syntoric,
+    configure Cloud Posture scans, set remediation targets, and monitor
+    compliance frameworks.
 ---
 
 Syntoric **Cloud Posture (CSPM)** continuously evaluates connected cloud accounts across **Exposure**, **Compliance**, **Identity and access**, and **Secrets**, alongside Compliance Frameworks, Asset Inventory, Attack Paths, and Remediation Targets.
