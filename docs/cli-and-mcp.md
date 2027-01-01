@@ -1,8 +1,9 @@
 ---
 title: "Syntoric CLI, IAM Service Accounts & MCP Integration"
-description: "Install the Syntoric CLI on Linux, macOS, and Windows, configure least-privilege IAM roles and service accounts, run scans and CI gates, and connect AI assistants over MCP."
-"og:title": "CLI, IAM & MCP Integration — Syntoric Docs"
-"robots": "index, follow"
+excerpt: "Install the Syntoric CLI on Linux, macOS, and Windows, configure least-privilege IAM roles and service accounts, run scans and CI gates, and connect AI assistants over MCP."
+category:
+  uri: "cli-and-mcp"
+position: 1
 ---
 
 Use the **Syntoric CLI** (`syntoric`) to scan repositories locally and in CI, inspect cloud findings, enforce release gates, and connect AI coding assistants (such as Antigravity, Claude Code, Claude Desktop, and Cursor) via **Model Context Protocol (MCP)**.
@@ -11,16 +12,17 @@ Use the **Syntoric CLI** (`syntoric`) to scan repositories locally and in CI, in
 
 ## Step 1 — Install the Syntoric CLI
 
-* **Linux and macOS** *(verifies download checksum automatically)*:
-  ```bash
-  curl -fsSL https://api.syntoric.com/cli/install.sh | SYNTORIC_API_URL=https://api.syntoric.com sh
-  ```
-* **Windows (PowerShell):**
-  ```powershell
-  New-Item -ItemType Directory -Force -Path C:\Tools\syntoric
-  curl.exe -fL https://api.syntoric.com/cli/syntoric-windows-amd64.exe -o C:\Tools\syntoric\syntoric.exe
-  C:\Tools\syntoric\syntoric.exe --help
-  ```
+### Linux and macOS
+```bash
+curl -fsSL https://api.syntoric.com/cli/install.sh | SYNTORIC_API_URL=https://api.syntoric.com sh
+```
+
+### Windows (PowerShell)
+```powershell
+New-Item -ItemType Directory -Force -Path C:\Tools\syntoric
+curl.exe -fL https://api.syntoric.com/cli/syntoric-windows-amd64.exe -o C:\Tools\syntoric\syntoric.exe
+C:\Tools\syntoric\syntoric.exe --help
+```
 
 ### Environment Variables
 
@@ -51,35 +53,28 @@ Navigate to **Settings → Identity & Access → Service accounts** (`/iam/servi
 
 ### Creating a Custom Role (Optional)
 If organization policy prohibits broad `Viewer` access, go to **Identity & Access → Roles → Create role**:
-* **Where:** Select **The whole organization** for org-wide endpoints (such as `security:summary:get` and listing projects) or **Only these projects** for project-restricted access.
-* **By service:** Set individual services (for example, `Cloud posture`, `Code security`, `Apps & APIs`, `Workloads`, `Host security`, `Compliance`, `Audit log`, `Organization`) to **Read only**, **Choose actions**, or **No access**.
+- **Where:** Select **The whole organization** for org-wide endpoints (such as `security:summary:get` and listing projects) or **Only these projects** for project-restricted access.
+- **By service:** Set individual services (for example, `Cloud posture`, `Code security`, `Apps & APIs`, `Workloads`, `Host security`, `Compliance`, `Audit log`, `Organization`) to **Read only**, **Choose actions**, or **No access**.
 
-<Warning>
-  Keep **Identity & Access** (`iam`) set to **No access** for automated CLI and MCP service accounts so automation keys cannot modify users, roles, or API tokens.
-</Warning>
+> **Security Tip:** Keep **Identity & Access** (`iam`) set to **No access** for automated CLI and MCP service accounts so automation keys cannot modify users, roles, or API tokens.
 
 ---
 
 ## Step 3 — Verify CLI Authentication
 
-Test your key locally before configuring CI or AI clients:
+### Linux / macOS
+```bash
+export SYNTORIC_API_KEY="sk_..."
+syntoric summary
+syntoric findings --service codescan
+```
 
-<Tabs>
-  <Tab title="Linux / macOS">
-    ```bash
-    export SYNTORIC_API_KEY="sk_..."
-    syntoric summary
-    syntoric findings --service codescan
-    ```
-  </Tab>
-  <Tab title="Windows PowerShell">
-    ```powershell
-    $env:SYNTORIC_API_KEY="sk_..."
-    C:\Tools\syntoric\syntoric.exe summary
-    C:\Tools\syntoric\syntoric.exe findings --service codescan
-    ```
-  </Tab>
-</Tabs>
+### Windows PowerShell
+```powershell
+$env:SYNTORIC_API_KEY="sk_..."
+C:\Tools\syntoric\syntoric.exe summary
+C:\Tools\syntoric\syntoric.exe findings --service codescan
+```
 
 If `summary` returns `403 Forbidden: Access Denied principal is not allowed to security:summary:get`, verify that the **`Viewer`** role (or a custom role with `Cloud posture` read access) is bound to that service account.
 

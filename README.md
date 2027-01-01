@@ -1,29 +1,27 @@
 # Syntoric Official Documentation
 
-Public documentation repository for **Syntoric** (`https://syntoric.com` · `https://console.syntoric.com`), built using Markdown/MDX and synced with Mintlify.
+Public documentation repository for **Syntoric** (`https://syntoric.com` · `https://console.syntoric.com`), formatted as clean Markdown guides and synced automatically to **ReadMe** (`https://readme.com`) via `readmeio/rdme` without granting any third-party OAuth access to private repositories.
 
-## Structure
+## Documentation Files (`docs/`)
 
-- `docs.json` — Site branding, colors, navbar, SEO metadata, and sidebar navigation.
-- `index.mdx` — Platform overview homepage covering Security, FinOps, Operations, Self-Hosted Cloud, AI Platform, Media, Social, IAM, Notifications, and CLI/MCP.
-- `quickstart.mdx` — 5-minute onboarding guide.
-- `cloud-security/cloud-accounts-and-posture.mdx` — Cloud accounts setup (AWS, Azure, GCP, DigitalOcean), Cloud Posture scans, remediation targets, and compliance frameworks.
-- `code-security/repository-scanning.mdx` — Code host connections, repository scanning, PR checks, push webhooks, `.syntoric/config.yaml`, and CI/CD pipelines.
-- `notifications/channels-and-routing.mdx` — Microsoft Teams, Slack, Email, Webhooks, PagerDuty, Opsgenie, routing filters, and weekly digests.
-- `developer/cli-and-mcp.mdx` — Syntoric CLI (`syntoric` / `syntoric.exe`), IAM service accounts & custom roles, and MCP integration (`syntoric mcp`).
-- `images/` — Official Syntoric logos, favicon, and preview image assets.
+| File | ReadMe Category | Order | Topic |
+| :--- | :--- | :---: | :--- |
+| `docs/overview.md` | `getting-started` | 1 | Platform Overview (Security, FinOps, Drift, Self-Hosted Cloud, AI Platform, Media, Social) |
+| `docs/quickstart.md` | `getting-started` | 2 | 5-Minute Onboarding Quickstart |
+| `docs/cloud-accounts-and-posture.md` | `cloud-security` | 1 | Cloud Accounts (AWS, Azure, GCP, DigitalOcean), Cloud Posture, SLAs & Compliance |
+| `docs/repository-scanning.md` | `code-security` | 1 | Code Security, Repository Scanning, PR Checks, Webhooks, `.syntoric/config.yaml` & CI/CD |
+| `docs/channels-and-routing.md` | `notifications` | 1 | Notifications (Microsoft Teams, Slack, Email, Webhooks, PagerDuty, Opsgenie) & Routing |
+| `docs/cli-and-mcp.md` | `cli-and-mcp` | 1 | Syntoric CLI, IAM Roles & Service Accounts, and MCP Integration |
 
-## Local Preview
+Brand assets (`logo.svg`, `logo-white.svg`, `favicon.svg`, `opengraph-image.png`) live in `images/`.
 
-Install the Mintlify CLI and start a local preview server at `http://localhost:3000`:
+## Connecting This Public Repo to ReadMe (Zero Private-Repo Permissions)
 
-```bash
-npm i -g mint
-mint dev
-```
+Instead of connecting third-party OAuth across your GitHub organizations, this repository uses ReadMe's official `rdme` GitHub Action scoped **only** to this repository:
 
-## Contributing
-
-1. Edit or add `.mdx` files in the corresponding guide folder.
-2. Register new pages under `navigation.groups` in `docs.json`.
-3. Open a pull request or push to `main` to publish updates automatically.
+1. Create a free Starter project on [ReadMe](https://dash.readme.com) (e.g., `Syntoric Docs`).
+2. Copy your **ReadMe API Key** from your ReadMe dashboard (**Configuration / API Keys**).
+3. In this GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**:
+   - **Name:** `README_API_KEY`
+   - **Secret:** paste your ReadMe API key
+4. Open the **Actions** tab and run **Sync documentation to ReadMe** (or push any edit to `main`). All Markdown guides under `docs/` upload automatically.
